@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0C1210" />
+  <meta name="description" content="Lamborghini Temerario, Featured Models, Performance Engineering, Interior Cockpit, Driving Experience, Technology, Legacy Timeline & Exhibition Gallery — Cinematic luxury experience. Since 1963." />
+  <title>Lamborghini — Feel The Road Disappear</title>
+
+  <!-- Google Typography: Iceberg, Felipa, Grenze Gotisch, Unbounded, Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Iceberg&family=Felipa&family=Grenze+Gotisch:wght@400;500;600;700;900&family=Unbounded:wght@400;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Finale footer fonts: Fraunces (editorial serif) + Inter (utility sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- GSAP & Three.js CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- ==========================================================================
+       1. LUXURY LOADER
+       ========================================================================== -->
+  <div id="loader" aria-label="Loading sequence">
+    <div class="loader-wordmark" id="loader-wordmark" aria-label="Lamborghini"></div>
+    <div class="loader-ring-wrap">
+      <svg viewBox="0 0 100 100">
+        <circle class="loader-ring-track" cx="50" cy="50" r="48"></circle>
+        <circle class="loader-ring-bar" id="loader-ring-bar" cx="50" cy="50" r="48"></circle>
+      </svg>
+      <span class="loader-pct" id="loader-pct">0%</span>
+    </div>
+    <span class="loader-caption">Preparing the sequence</span>
+  </div>
+
+  <!-- ==========================================================================
+       2. AMBIENT BACKGROUND WASH
+       ========================================================================== -->
+  <div class="bg-wash" aria-hidden="true">
+    <span class="bg-wash__orb bg-wash__orb--one"></span>
+    <span class="bg-wash__orb bg-wash__orb--two"></span>
+    <span class="bg-wash__orb bg-wash__orb--three"></span>
+  </div>
+
+  <!-- ==========================================================================
+       3. FLOATING NAVIGATION FRAME
+       ========================================================================== -->
+  <div class="nav-wrap">
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
+
+      <span class="navbar__sheen" aria-hidden="true"></span>
+
+      <div class="navbar__inner">
+        <!-- ============ LEFT — WORDMARK ============ -->
+        <a class="brand" href="#hero" aria-label="Lamborghini — Since 1963">
+          <span class="brand__emblem-wrap" data-depth="10" aria-hidden="true">
+            <svg class="brand__emblem" viewBox="0 0 64 64" width="42" height="42" focusable="false">
+              <defs>
+                <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2A724C" />
+                  <stop offset="1" stop-color="#1C4F34" />
+                </linearGradient>
+              </defs>
+              <path d="M32 3 L57 10 V32 C57 47 46 59 32 61 C18 59 7 47 7 32 V10 Z" fill="url(#shieldGrad)" />
+              <path d="M32 6.5 L55 12.8 V32 C55 45.2 45 56 32 58 C19 56 9 45.2 9 32 V12.8 Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" />
+              <path d="M22 26 C21 15 13 9 6 15 C12 11 19 17 20 28 Z" fill="#F4F7F6" />
+              <path d="M42 26 C43 15 51 9 58 15 C52 11 45 17 44 28 Z" fill="#F4F7F6" />
+              <path d="M22 29 Q22 23 28 23 L36 23 Q42 23 42 29 L42 40 Q42 46 32 46 Q22 46 22 40 Z" fill="#F4F7F6" />
+            </svg>
+          </span>
+
+          <span class="brand__text">
+            <span class="brand__name">Lamborghini</span>
+            <span class="brand__sub">Since 1963</span>
+          </span>
+        </a>
+
+        <!-- ============ CENTER — MENU ============ -->
+        <ul class="menu" id="menu" role="list">
+          <li class="menu__item" role="listitem">
+            <a class="menu-link" href="#hero" aria-current="page" data-magnetic="0.22">
+              <span class="menu-link__text">Home</span>
+              <span class="menu-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li class="menu__item" role="listitem">
+            <a class="menu-link" href="#philosophy" data-magnetic="0.22">
+              <span class="menu-link__text">Philosophy</span>
+              <span class="menu-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li class="menu__item" role="listitem">
+            <a class="menu-link" href="#showroom" data-magnetic="0.22">
+              <span class="menu-link__text">Models</span>
+              <span class="menu-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li class="menu__item" role="listitem">
+            <a class="menu-link" href="#performance-engineering" data-magnetic="0.22">
+              <span class="menu-link__text">Performance</span>
+              <span class="menu-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li class="menu__item" role="listitem">
+            <a class="menu-link" href="#interior-experience" data-magnetic="0.22">
+              <span class="menu-link__text">Interior</span>
+              <span class="menu-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li class="menu__item" role="listitem">
+            <a class="menu-link" href="#driving-experience" data-magnetic="0.22">
+              <span class="menu-link__text">Driving</span>
+              <span class="menu-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li class="menu__item" role="listitem">
+            <a class="menu-link" href="#technology-innovation" data-magnetic="0.22">
+              <span class="menu-link__text">Technology</span>
+              <span class="menu-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li class="menu__item" role="listitem">
+            <a class="menu-link" href="#legacy-timeline" data-magnetic="0.22">
+              <span class="menu-link__text">Legacy</span>
+              <span class="menu-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li class="menu__item" role="listitem">
+            <a class="menu-link" href="#gallery" data-magnetic="0.22">
+              <span class="menu-link__text">Gallery</span>
+              <span class="menu-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li class="menu__item" role="listitem">
+            <a class="menu-link" href="#heritage-ownership" data-magnetic="0.22">
+              <span class="menu-link__text">Heritage</span>
+              <span class="menu-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- ============ RIGHT — ACTIONS ============ -->
+        <div class="actions">
+          <button class="icon-btn" type="button" id="searchToggle" aria-label="Open search" aria-expanded="false" aria-controls="searchOverlay" data-magnetic="0.3">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20.2 20.2-3.7-3.7" />
+            </svg>
+          </button>
+
+          <button class="icon-btn icon-btn--theme" type="button" id="themeToggle" aria-label="Toggle light theme" data-magnetic="0.3">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.4" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.2 14.2A8.4 8.4 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.2 14.2Z" />
+            </svg>
+          </button>
+
+          <a class="btn-explore" href="#gallery" data-magnetic="0.3">
+            <span class="btn-explore__label">Explore</span>
+            <span class="btn-explore__icon" aria-hidden="true">&#8594;</span>
+          </a>
+
+          <button class="hamburger" type="button" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu" data-magnetic="0.3">
+            <span class="hamburger__line" aria-hidden="true"></span>
+            <span class="hamburger__line" aria-hidden="true"></span>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+  </div>
+
+  <!-- ============ FULL-SCREEN GLASS MOBILE MENU ============ -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-menu__list">
+          <li>
+            <a class="mobile-link" href="#hero">
+              <span class="mobile-link__index">01</span>
+              <span class="mobile-link__name">Home</span>
+              <span class="mobile-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-link" href="#philosophy">
+              <span class="mobile-link__index">02</span>
+              <span class="mobile-link__name">Philosophy</span>
+              <span class="mobile-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-link" href="#showroom">
+              <span class="mobile-link__index">03</span>
+              <span class="mobile-link__name">Models</span>
+              <span class="mobile-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-link" href="#performance-engineering">
+              <span class="mobile-link__index">04</span>
+              <span class="mobile-link__name">Performance</span>
+              <span class="mobile-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-link" href="#interior-experience">
+              <span class="mobile-link__index">05</span>
+              <span class="mobile-link__name">Interior</span>
+              <span class="mobile-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-link" href="#driving-experience">
+              <span class="mobile-link__index">06</span>
+              <span class="mobile-link__name">Driving</span>
+              <span class="mobile-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-link" href="#technology-innovation">
+              <span class="mobile-link__index">07</span>
+              <span class="mobile-link__name">Technology</span>
+              <span class="mobile-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-link" href="#legacy-timeline">
+              <span class="mobile-link__index">08</span>
+              <span class="mobile-link__name">Legacy</span>
+              <span class="mobile-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-link" href="#gallery">
+              <span class="mobile-link__index">09</span>
+              <span class="mobile-link__name">Gallery</span>
+              <span class="mobile-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-link" href="#heritage-ownership">
+              <span class="mobile-link__index">10</span>
+              <span class="mobile-link__name">Heritage</span>
+              <span class="mobile-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <p class="mobile-menu__footer">Lamborghini &nbsp;&middot;&nbsp; Since 1963</p>
+    </div>
+  </div>
+
+  <!-- ============ SEARCH OVERLAY ============ -->
+  <div class="search" id="searchOverlay" aria-hidden="true">
+    <div class="search__panel">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20.2 20.2-3.7-3.7" />
+      </svg>
+      <input class="search__input" type="search" placeholder="Search models, specs, engineering..." aria-label="Search site content" />
+      <span class="search__esc">ESC</span>
+    </div>
+  </div>
+
+  <!-- ============ LUXURY CURSOR ============ -->
+  <div class="cursor cursor--dot" id="cursorDot" aria-hidden="true"><span></span></div>
+  <div class="cursor cursor--ring" id="cursorRing" aria-hidden="true"><span></span></div>
+
+  <!-- ==========================================================================
+       4. HERO CANVAS STAGE
+       ========================================================================== -->
+  <header class="hero" id="hero">
+    <div class="hero-stage">
+      <canvas id="frame-canvas" aria-label="Lamborghini Temerario 360 view"></canvas>
+      <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="opening-veil" id="opening-veil" aria-hidden="true"></div>
+
+      <!-- Overlays -->
+      <div class="overlay-text" id="text-logo" aria-hidden="true">
+        <span class="eyebrow">AUTOMOBILI LAMBORGHINI</span>
+        <h1 class="wordmark">TEMERARIO</h1>
+      </div>
+
+      <div class="overlay-text" id="text-model" aria-hidden="true">
+        <span class="model-tag">FEEL THE ROAD DISAPPEAR</span>
+        <span class="model-sub">V18 HYBRID POWERTRAIN &middot; 920 CV</span>
+      </div>
+
+      <div class="overlay-text" id="text-headline" aria-hidden="true">
+        <div class="headline">
+          <span class="line"><span>YOU DON'T DRIVE IT.</span></span>
+          <span class="line"><span>IT TAKES OVER.</span></span>
+        </div>
+      </div>
+
+      <!-- Specs HUD Overlay -->
+      <div class="specs" id="specs" aria-label="Key Specifications">
+        <div class="spec-card" data-card="1" data-depth="15">
+          <span class="spec-value">920<span class="spec-unit">CV</span></span>
+          <span class="spec-label">Combined Power</span>
+        </div>
+        <div class="spec-card" data-card="2" data-depth="22">
+          <span class="spec-value">2.7<span class="spec-unit">S</span></span>
+          <span class="spec-label">0–100 km/h</span>
+        </div>
+        <div class="spec-card" data-card="3" data-depth="18">
+          <span class="spec-value">343<span class="spec-unit">KM/H</span></span>
+          <span class="spec-label">Top Speed</span>
+        </div>
+        <div class="spec-card" data-card="4" data-depth="25">
+          <span class="spec-value">10,000<span class="spec-unit">RPM</span></span>
+          <span class="spec-label">Max Engine Speed</span>
+        </div>
+      </div>
+
+      <!-- Telemetry Gauge HUD -->
+      <div class="hud" id="hud" aria-label="Telemetry HUD">
+        <svg id="hud-svg" viewBox="0 0 96 176" focusable="false"></svg>
+        <div class="hud-readout">FRAME <span id="hud-frame">001</span></div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+        <span>SCROLL TO UNVEIL</span>
+        <div class="scroll-cue-line"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       5. VEHICLE PHILOSOPHY
+       ========================================================================== -->
+  <section class="philosophy" id="philosophy" aria-label="Design Philosophy">
+    <canvas id="philosophy-canvas" class="philosophy__canvas" aria-hidden="true"></canvas>
+    <div class="philosophy__gradient" id="philosophyGradient" aria-hidden="true"></div>
+
+    <div class="philosophy__inner">
+      <div class="philosophy__left">
+        <p class="philosophy__eyebrow" data-reveal>
+          <span class="philosophy__eyebrow-line"></span>
+          Design Philosophy
+        </p>
+        <h2 class="philosophy__headline" data-reveal>
+          Form Follows <em>Emotion</em>
+        </h2>
+        <p class="philosophy__paragraph" data-reveal>
+          Every line of the Lamborghini Temerario is born from aerodynamics and raw passion. The hexagon signature lighting cuts through the dark, while aggressive air intakes feed the V8 twin-turbo hybrid engine.
+        </p>
+        <button class="philosophy__cta" type="button" data-reveal>
+          <span>Discover Aerodynamics</span>
+          <span class="philosophy__cta-arrow" aria-hidden="true">&rarr;</span>
+          <span class="philosophy__cta-glow" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="philosophy__right">
+        <div class="philosophy__watermark" aria-hidden="true">TEMERARIO</div>
+
+        <svg class="philosophy__sketch philosophy__sketch--a" viewBox="0 0 200 120" fill="none" stroke="var(--accent)" stroke-width="1.2" opacity="0.4" aria-hidden="true">
+          <path d="M10 90 Q 60 20, 140 30 T 190 80" />
+          <path d="M30 95 L 170 95" stroke-dasharray="4 4" />
+          <circle cx="50" cy="90" r="14" />
+          <circle cx="150" cy="90" r="14" />
+        </svg>
+        <svg class="philosophy__sketch philosophy__sketch--b" viewBox="0 0 200 120" fill="none" stroke="var(--accent)" stroke-width="1.2" opacity="0.3" aria-hidden="true">
+          <path d="M20 40 L 80 15 L 160 35 L 180 85 L 20 85 Z" />
+        </svg>
+
+        <div class="philosophy__stage" id="philosophyStage">
+          <div class="philosophy__car-shadow"></div>
+          <div class="philosophy__car-frame">
+            <canvas id="car-frame-canvas" class="philosophy__car-canvas" aria-label="Interactive 3D vehicle frame"></canvas>
+          </div>
+        </div>
+
+        <div class="philosophy__cards">
+          <div class="glass-card glass-card--quote">
+            <span class="glass-card__mark">&ldquo;</span>
+            <p class="glass-card__text">We don't design cars. We sculpt speed.</p>
+            <span class="glass-card__signature">&mdash; Mitja Borkert, Head of Design</span>
+          </div>
+
+          <div class="glass-card glass-card--spec">
+            <span class="glass-card__label">Downforce</span>
+            <h3 class="glass-card__title">+118%</h3>
+            <p class="glass-card__meta">vs Huracán EVO at rear</p>
+          </div>
+
+          <div class="glass-card glass-card--spec">
+            <span class="glass-card__label">Aerodynamics</span>
+            <h3 class="glass-card__title">0.26 Cd</h3>
+            <p class="glass-card__meta">Optimized drag efficiency</p>
+          </div>
+
+          <div class="glass-card glass-card--spec">
+            <span class="glass-card__label">Chassis</span>
+            <h3 class="glass-card__title">100% Carbon</h3>
+            <p class="glass-card__meta">Spaceframe architecture</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       6. FEATURED MODELS SHOWCASE TRACK
+       ========================================================================== -->
+  <section class="showroom" id="showroom" aria-label="Featured Models Showcase">
+    <canvas id="showroom-canvas" class="showroom__canvas" aria-hidden="true"></canvas>
+    <div class="showroom__grain" aria-hidden="true"></div>
+    <div class="showroom__glow" aria-hidden="true"></div>
+
+    <div class="showroom__rail" aria-hidden="true">
+      <div class="showroom__mark">
+        <span class="showroom__mark-word">MUSEO</span>
+        <span class="showroom__mark-line" data-role="wordmark-underline"></span>
+      </div>
+      <div class="showroom__progress">
+        <div class="showroom__progress-fill" data-role="progress-fill"></div>
+        <div class="showroom__progress-count">
+          <span data-role="progress-current">01</span> / <span data-role="progress-total">08</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="showroom__viewport">
+      <ul class="showroom__track" data-role="track" role="list">
+        <!-- Panels built dynamically by JS from manifest -->
+      </ul>
+    </div>
+
+    <div class="showroom__cue" aria-hidden="true">
+      <span class="showroom__cue-label">DRAG OR SCROLL TO EXPLORE</span>
+      <div class="showroom__cue-line"></div>
+    </div>
+
+    <template id="panel-template">
+      <li class="panel" role="listitem">
+        <div class="panel__inner">
+          <div class="panel__content">
+            <p class="panel__label">
+              <span data-field="index">01</span>
+              <span data-field="tagline">Pure Intent</span>
+            </p>
+            <h2 class="panel__title" data-field="title">Vettore</h2>
+            <p class="panel__signature" data-field="signature">Every line drawn to a single purpose.</p>
+            <p class="panel__copy" data-field="copy"></p>
+            <dl class="panel__specs" data-field="specs"></dl>
+            <button class="panel__cta" type="button" data-field="cta">
+              <span class="panel__cta-label">Configure Model</span>
+              <span class="panel__cta-icon" aria-hidden="true">&rarr;</span>
+              <span class="panel__cta-ripple"></span>
+            </button>
+          </div>
+
+          <div class="panel__stage">
+            <div class="panel__bgtype" data-field="bgnumber" aria-hidden="true">01</div>
+            <div class="panel__frame">
+              <div class="panel__frame-glow"></div>
+              <img class="panel__image" data-field="image" src="" alt="" loading="lazy" />
+              <div class="panel__reflection"></div>
+            </div>
+            <div class="panel__float panel__float--a">
+              <span class="panel__float-label">Top Speed</span>
+              <span class="panel__float-value" data-field="topspeed"></span>
+            </div>
+            <div class="panel__float panel__float--b">
+              <span class="panel__float-label">0-100 km/h</span>
+              <span class="panel__float-value" data-field="accel"></span>
+            </div>
+          </div>
+        </div>
+      </li>
+    </template>
+  </section>
+
+  <!-- ==========================================================================
+       7. PERFORMANCE ENGINEERING
+       ========================================================================== -->
+  <section class="perf" id="performance-engineering" aria-label="Performance Engineering">
+    <div class="perf__pin">
+      <canvas id="perf-canvas" class="perf__canvas" aria-hidden="true"></canvas>
+      <div class="perf__noise" aria-hidden="true"></div>
+      <div class="perf__glow" id="perfGlow" aria-hidden="true"></div>
+
+      <div class="perf__grid">
+        <div class="perf__left">
+          <p class="perf__eyebrow">
+            <span class="perf__eyebrow-line"></span>
+            Engineering Masterpiece
+          </p>
+
+          <h2 class="perf__headline">
+            <span class="perf__line"><span>ENGINEERED</span></span>
+            <span class="perf__line perf__line--accent"><span>WITHOUT</span></span>
+            <span class="perf__line"><span>COMPROMISE</span></span>
+          </h2>
+
+          <p class="perf__copy">
+            A 4.0-liter twin-turbo V8 paired with three electric motors delivers relentless acceleration. Designed to reach 10,000 RPM, this powertrain redefines the boundaries of super sports car performance.
+          </p>
+
+          <ul class="perf__highlights">
+            <li>
+              <span class="perf__hl-value"><span data-count="920">0</span><span class="perf__hl-unit">CV</span></span>
+              <span class="perf__hl-label">Combined Output</span>
+            </li>
+            <li>
+              <span class="perf__hl-value"><span data-count="10000">0</span><span class="perf__hl-unit">RPM</span></span>
+              <span class="perf__hl-label">Max Engine Speed</span>
+            </li>
+            <li>
+              <span class="perf__hl-value"><span data-count="2.7" data-decimals="1">0</span><span class="perf__hl-unit">S</span></span>
+              <span class="perf__hl-label">0–100 km/h</span>
+            </li>
+          </ul>
+
+          <button class="perf__cta" id="perfCta" type="button">
+            <span>Explore Powertrain</span>
+            <span class="perf__cta-arrow" aria-hidden="true">&rarr;</span>
+            <span class="perf__cta-ripple"></span>
+          </button>
+
+          <div class="perf__scroll-cue" aria-hidden="true">
+            <span></span>
+            <p>Scroll to reveal engineering detail</p>
+          </div>
+        </div>
+
+        <div class="perf__right">
+          <div class="perf__ghost-type" aria-hidden="true">V12</div>
+
+          <div class="perf__frame" id="perfFrame">
+            <div class="perf__frame-inner" id="perfFrameInner">
+              <div class="perf__sequence" id="perfSequence">
+                <figure class="perf__seq-item is-active" data-seq="0">
+                  <img class="perf__image" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=80" alt="Front stance and aerodynamic splitter" loading="lazy" />
+                  <figcaption>Front Aerodynamics</figcaption>
+                </figure>
+                <figure class="perf__seq-item" data-seq="1">
+                  <img class="perf__image" src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1200&q=80" alt="Rear diffuser and exhaust architecture" loading="lazy" />
+                  <figcaption>Rear Downforce</figcaption>
+                </figure>
+                <figure class="perf__seq-item" data-seq="2">
+                  <img class="perf__image" src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1200&q=80" alt="Cockpit telemetry display and steering control" loading="lazy" />
+                  <figcaption>Telemetry Control</figcaption>
+                </figure>
+                <figure class="perf__seq-item" data-seq="3">
+                  <img class="perf__image" src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80" alt="Hexagonal LED lighting signature" loading="lazy" />
+                  <figcaption>Light Signature</figcaption>
+                </figure>
+              </div>
+              <div class="perf__frame-sheen"></div>
+              <div class="perf__frame-mask"></div>
+            </div>
+            <div class="perf__reflection"></div>
+          </div>
+
+          <div class="perf__cards" id="perfCards">
+            <div class="perf__card perf__card--1" data-card="1">
+              <span class="perf__card-thumb"><img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=300&q=80" alt="Twin Turbo V8" /></span>
+              <p class="perf__card-label">Engine</p>
+              <h3 class="perf__card-value perf__card-value--text">Twin-Turbo V8</h3>
+            </div>
+
+            <div class="perf__card perf__card--2" data-card="2">
+              <span class="perf__card-thumb"><img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=300&q=80" alt="e-Motors" /></span>
+              <p class="perf__card-label">Hybrid System</p>
+              <h3 class="perf__card-value"><span data-count="3">0</span> <span class="perf__card-unit">Motors</span></h3>
+            </div>
+
+            <div class="perf__card perf__card--3" data-card="3">
+              <span class="perf__card-thumb"><img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=300&q=80" alt="Transmission" /></span>
+              <p class="perf__card-label">Transmission</p>
+              <h3 class="perf__card-value perf__card-value--text">8-Speed DCT</h3>
+            </div>
+
+            <div class="perf__card perf__card--4" data-card="4">
+              <span class="perf__card-thumb"><img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=300&q=80" alt="Max Speed" /></span>
+              <p class="perf__card-label">Top Speed</p>
+              <h3 class="perf__card-value"><span data-count="343">0</span> <span class="perf__card-unit">km/h</span></h3>
+            </div>
+
+            <div class="perf__card perf__card--5" data-card="5">
+              <span class="perf__card-thumb"><img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=300&q=80" alt="Braking" /></span>
+              <p class="perf__card-label">Braking 100-0</p>
+              <h3 class="perf__card-value"><span data-count="32" data-decimals="0">0</span> <span class="perf__card-unit">Meters</span></h3>
+            </div>
+
+            <div class="perf__card perf__card--6" data-card="6">
+              <span class="perf__card-thumb"><img src="https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=300&q=80" alt="Weight" /></span>
+              <p class="perf__card-label">Dry Weight</p>
+              <h3 class="perf__card-value"><span data-count="1690">0</span> <span class="perf__card-unit">KG</span></h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       8. EXTERIOR DETAILS & INTERIOR COCKPIT EXPERIENCE
+       ========================================================================== -->
+  <section class="interior-section" id="interior-experience" aria-label="Exterior Details & Interior Cockpit">
+    <canvas id="interior-particles" class="interior-particles-canvas" aria-hidden="true"></canvas>
+    <div class="interior-bg-noise" aria-hidden="true"></div>
+    <div class="interior-bg-glow interior-bg-glow--a" aria-hidden="true"></div>
+    <div class="interior-bg-glow interior-bg-glow--b" aria-hidden="true"></div>
+
+    <div class="interior-pin-wrap">
+      <div class="interior-grid">
+        <div class="interior-left">
+          <p class="interior-eyebrow">
+            <span class="interior-eyebrow-line"></span>
+            Tactile Perfection
+          </p>
+
+          <h2 class="interior-heading">
+            <span class="interior-heading-row">FEEL LIKE A</span>
+            <span class="interior-heading-row interior-heading-row--accent">PILOT</span>
+          </h2>
+
+          <p class="interior-copy">
+            Step inside a cockpit designed around the driver. From the aviation-inspired start button to the carbon-fiber bucket seats, every detail reinforces the connection between human and machine.
+          </p>
+
+          <button class="interior-cta" type="button">
+            <span>Explore Cockpit</span>
+            <span class="interior-cta-icon" aria-hidden="true">&rarr;</span>
+            <span class="interior-cta-ripple"></span>
+          </button>
+
+          <div class="interior-progress" aria-hidden="true">
+            <div class="interior-progress-track">
+              <div class="interior-progress-fill"></div>
+            </div>
+            <ul class="interior-progress-labels">
+              <li class="is-active">Cockpit</li>
+              <li>Dashboard</li>
+              <li>Wheel</li>
+              <li>Display</li>
+              <li>Seats</li>
+              <li>Carbon</li>
+              <li>Ambient</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="interior-right">
+          <div class="interior-bg-type" aria-hidden="true">COCKPIT</div>
+
+          <div class="interior-image-stage" data-tilt>
+            <div class="interior-image-mask">
+              <img class="interior-img is-active" data-stage="0" src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1400&q=80" alt="Full cockpit panoramic overview" loading="lazy" />
+              <img class="interior-img" data-stage="1" src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1400&q=80" alt="Leather stitched dashboard detail" loading="lazy" />
+              <img class="interior-img" data-stage="2" src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1400&q=80" alt="Sport steering wheel with drive selector" loading="lazy" />
+              <img class="interior-img" data-stage="3" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1400&q=80" alt="Digital instrument cluster interface" loading="lazy" />
+              <img class="interior-img" data-stage="4" src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1400&q=80" alt="Alcantara bucket seats" loading="lazy" />
+              <img class="interior-img" data-stage="5" src="https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=1400&q=80" alt="Matte carbon fiber trim elements" loading="lazy" />
+              <img class="interior-img" data-stage="6" src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1400&q=80" alt="Hexagonal ambient light strips" loading="lazy" />
+            </div>
+
+            <div class="interior-image-sheen" aria-hidden="true"></div>
+            <div class="interior-image-reflection" aria-hidden="true"></div>
+
+            <div class="interior-cards">
+              <div class="interior-card interior-card--1">
+                <span class="interior-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20"/></svg>
+                </span>
+                <span class="interior-card-text">
+                  <strong>Aviation Interface</strong>
+                  <em>Toggle switch ignition guard</em>
+                </span>
+              </div>
+
+              <div class="interior-card interior-card--2">
+                <span class="interior-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                </span>
+                <span class="interior-card-text">
+                  <strong>8.4" HMI Touchscreen</strong>
+                  <em>3D telemetry display</em>
+                </span>
+              </div>
+
+              <div class="interior-card interior-card--3">
+                <span class="interior-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                </span>
+                <span class="interior-card-text">
+                  <strong>Alcantara & Leather</strong>
+                  <em>Custom Corsa contrast stitching</em>
+                </span>
+              </div>
+
+              <div class="interior-card interior-card--4">
+                <span class="interior-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </span>
+                <span class="interior-card-text">
+                  <strong>Forged Composites</strong>
+                  <em>Lightweight door panels</em>
+                </span>
+              </div>
+
+              <div class="interior-card interior-card--5">
+                <span class="interior-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </span>
+                <span class="interior-card-text">
+                  <strong>Sonus Faber Audio</strong>
+                  <em>12-Speaker Surround</em>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CINEMATIC TRANSITION BRIDGE (INTERIOR TO DRIVING)
+       ========================================================================== -->
+  <div class="cinematic-bridge" id="cinematicBridge" aria-hidden="true">
+    <div class="cinematic-bridge__beam"></div>
+    <div class="cinematic-bridge__glow"></div>
+  </div>
+
+  <!-- ==========================================================================
+       9. DRIVING EXPERIENCE SECTION
+       ========================================================================== -->
+  <section class="driving-section" id="driving-experience" aria-label="Driving Experience">
+    <canvas id="driving-particles" class="driving-particles-canvas" aria-hidden="true"></canvas>
+    <div class="driving-bg-noise" aria-hidden="true"></div>
+    <div class="driving-bg-glow driving-bg-glow--a" aria-hidden="true"></div>
+    <div class="driving-bg-glow driving-bg-glow--b" aria-hidden="true"></div>
+    <div class="driving-light-rays" aria-hidden="true"></div>
+
+    <div class="driving-pin-wrap">
+      <div class="driving-grid">
+        <div class="driving-left">
+          <p class="driving-eyebrow">
+            <span class="driving-eyebrow-line"></span>
+            Dynamic Supremacy
+          </p>
+
+          <h2 class="driving-heading">
+            <span class="driving-heading-row">UNLEASH THE</span>
+            <span class="driving-heading-row driving-heading-row--accent">FORCE</span>
+          </h2>
+
+          <p class="driving-copy">
+            Four driving modes, electric torque vectoring, and active aerodynamics combine to turn every highway and circuit into a playground. Ignition is just the beginning.
+          </p>
+
+          <button class="driving-cta" type="button">
+            <span>Ignite Engine</span>
+            <span class="driving-cta-icon" aria-hidden="true">&rarr;</span>
+            <span class="driving-cta-ripple"></span>
+          </button>
+
+          <div class="driving-progress" aria-hidden="true">
+            <div class="driving-progress-track">
+              <div class="driving-progress-fill"></div>
+            </div>
+            <ul class="driving-progress-labels">
+              <li class="is-active">Ignition</li>
+              <li>Track</li>
+              <li>Apex</li>
+              <li>Storm</li>
+              <li>Night</li>
+            </ul>
+          </div>
+
+          <div class="driving-telemetry" aria-label="Live Telemetry Readout">
+            <div class="driving-telemetry-item">
+              <span class="driving-telemetry-label">Speed</span>
+              <span class="driving-telemetry-value" data-telemetry="speed">0</span>
+              <span class="driving-telemetry-unit">km/h</span>
+            </div>
+            <div class="driving-telemetry-item">
+              <span class="driving-telemetry-label">Gear</span>
+              <span class="driving-telemetry-value" data-telemetry="gear">N</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="driving-right">
+          <div class="driving-bg-type" aria-hidden="true">CORSA</div>
+
+          <div class="driving-image-stage" data-tilt>
+            <div class="driving-image-mask">
+              <figure class="driving-frame is-active" data-stage="0">
+                <img class="driving-img" src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1400&q=80" alt="High speed straightaway motion blur" loading="lazy" />
+                <div class="driving-card">
+                  <span class="driving-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  </span>
+                  <span class="driving-card-text">
+                    <strong>Launch Control</strong>
+                    <em>0-100 km/h in 2.7 seconds</em>
+                  </span>
+                </div>
+              </figure>
+
+              <figure class="driving-frame" data-stage="1">
+                <img class="driving-img" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80" alt="Track cornering under heavy lateral force" loading="lazy" />
+                <div class="driving-card">
+                  <span class="driving-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                  </span>
+                  <span class="driving-card-text">
+                    <strong>Torque Vectoring</strong>
+                    <em>Active front axle distribution</em>
+                  </span>
+                </div>
+              </figure>
+
+              <figure class="driving-frame" data-stage="2">
+                <img class="driving-img" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=80" alt="Apex exit acceleration stance" loading="lazy" />
+                <div class="driving-card">
+                  <span class="driving-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                  </span>
+                  <span class="driving-card-text">
+                    <strong>LDVI 2.0 Control</strong>
+                    <em>Integrated vehicle dynamics engine</em>
+                  </span>
+                </div>
+              </figure>
+
+              <figure class="driving-frame" data-stage="3">
+                <img class="driving-img" src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1400&q=80" alt="Dynamic weather and rain spray performance" loading="lazy" />
+                <div class="driving-card">
+                  <span class="driving-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20"/></svg>
+                  </span>
+                  <span class="driving-card-text">
+                    <strong>All-Weather AWD</strong>
+                    <em>Electric front motor traction</em>
+                  </span>
+                </div>
+              </figure>
+
+              <figure class="driving-frame" data-stage="4">
+                <img class="driving-img" src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1400&q=80" alt="Nocturne high-speed night sprint" loading="lazy" />
+                <div class="driving-card">
+                  <span class="driving-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  </span>
+                  <span class="driving-card-text">
+                    <strong>Matrix LED Beam</strong>
+                    <em>Precision night illumination</em>
+                  </span>
+                </div>
+              </figure>
+            </div>
+
+            <div class="driving-image-sheen" aria-hidden="true"></div>
+            <div class="driving-speedlines" aria-hidden="true"></div>
+            <div class="driving-image-reflection" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       10. TECHNOLOGY & INNOVATION SECTION
+       ========================================================================== -->
+  <section class="tech-section" id="technology-innovation" aria-label="Technology and Innovation">
+    <canvas id="tech-particles" class="tech-particles-canvas" aria-hidden="true"></canvas>
+    <div class="tech-bg-noise" aria-hidden="true"></div>
+    <div class="tech-bg-glow tech-bg-glow--a" aria-hidden="true"></div>
+    <div class="tech-bg-glow tech-bg-glow--b" aria-hidden="true"></div>
+
+    <div class="tech-pin-wrap">
+      <div class="tech-grid">
+        <div class="tech-left">
+          <p class="tech-eyebrow">
+            <span class="tech-eyebrow-line"></span>
+            Digital Intelligence
+          </p>
+
+          <h2 class="tech-heading">
+            <span class="tech-heading-row">FUTURE</span>
+            <span class="tech-heading-row tech-heading-row--accent">CONNECTED</span>
+          </h2>
+
+          <p class="tech-copy">
+            An advanced digital ecosystem places complete command at your fingertips. From real-time telemetry analytics to connected navigation, technology elevates performance to an exact science.
+          </p>
+
+          <button class="tech-cta" type="button">
+            <span>Explore Digital HUD</span>
+            <span class="tech-cta-icon" aria-hidden="true">&rarr;</span>
+            <span class="tech-cta-ripple"></span>
+          </button>
+
+          <div class="tech-progress" aria-hidden="true">
+            <div class="tech-progress-track">
+              <div class="tech-progress-fill"></div>
+            </div>
+            <ul class="tech-progress-labels">
+              <li class="is-active">Cluster</li>
+              <li>Controls</li>
+              <li>Connect</li>
+              <li>Cockpit</li>
+              <li>Drive Mode</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tech-right">
+          <div class="tech-bg-type" aria-hidden="true">HYBRID</div>
+
+          <div class="tech-image-stage" data-tilt>
+            <div class="tech-image-mask">
+              <!-- Stage 0: Digital Instrument Cluster -->
+              <figure class="tech-frame is-active" data-stage="0">
+                <img class="tech-img" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1400&q=80" alt="High resolution digital cluster display" loading="lazy" />
+                <div class="tech-card tech-card--gauge">
+                  <div class="tech-card-head">
+                    <span class="tech-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+                    <span class="tech-card-title">Digital Instrument Cluster</span>
+                  </div>
+                  <div class="tech-card-row">
+                    <span class="tech-card-label">Speed</span>
+                    <span class="tech-card-value"><span data-live="speed">0</span> <span class="tech-card-unit">km/h</span></span>
+                  </div>
+                  <div class="tech-card-row">
+                    <span class="tech-card-label">Engine Speed</span>
+                    <span class="tech-card-value"><span data-live="rpm">0.0</span> <span class="tech-card-unit">x1000 RPM</span></span>
+                  </div>
+                  <div class="tech-card-bar">
+                    <span class="tech-card-bar-fill" data-live="rpmbar"></span>
+                  </div>
+                </div>
+              </figure>
+
+              <!-- Stage 1: Drive Mode Selector -->
+              <figure class="tech-frame" data-stage="1">
+                <img class="tech-img" src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1400&q=80" alt="Steering wheel mode selector controls" loading="lazy" />
+                <div class="tech-card tech-card--mode">
+                  <div class="tech-card-head">
+                    <span class="tech-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20"/></svg></span>
+                    <span class="tech-card-title">ANIMA Drive Selector</span>
+                  </div>
+                  <div class="tech-card-modes">
+                    <span class="tech-mode-pill is-active" data-mode="strada">Citta</span>
+                    <span class="tech-mode-pill" data-mode="sport">Strada</span>
+                    <span class="tech-mode-pill" data-mode="corsa">Sport</span>
+                    <span class="tech-mode-pill" data-mode="ego">Corsa</span>
+                  </div>
+                  <p class="tech-card-note">Active suspension &amp; hybrid powertrain mapping</p>
+                </div>
+              </figure>
+
+              <!-- Stage 2: Connectivity & Telemetry -->
+              <figure class="tech-frame" data-stage="2">
+                <img class="tech-img" src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1400&q=80" alt="Center console telemetry screen" loading="lazy" />
+                <div class="tech-card tech-card--connect">
+                  <div class="tech-card-head">
+                    <span class="tech-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
+                    <span class="tech-card-title">Lamborghini Connect</span>
+                  </div>
+                  <div class="tech-card-row">
+                    <span class="tech-card-label">Over-The-Air Updates</span>
+                    <span class="tech-card-value tech-card-value--text">Active</span>
+                  </div>
+                  <div class="tech-card-row">
+                    <span class="tech-card-label">Signal Strength</span>
+                    <div class="tech-card-signal">
+                      <i class="is-active"></i><i class="is-active"></i><i class="is-active"></i><i class="is-active"></i>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+
+              <!-- Stage 3: Cockpit Telemetry Recorder -->
+              <figure class="tech-frame" data-stage="3">
+                <img class="tech-img" src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1400&q=80" alt="Track telemetry recording overlay" loading="lazy" />
+                <div class="tech-card tech-card--telemetry">
+                  <div class="tech-card-head">
+                    <span class="tech-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+                    <span class="tech-card-title">Telemetry 2.0</span>
+                  </div>
+                  <div class="tech-card-row">
+                    <span class="tech-card-label">Lateral G-Force</span>
+                    <span class="tech-card-value"><span data-live="gforce">1.2</span> <span class="tech-card-unit">G</span></span>
+                  </div>
+                  <div class="tech-card-row">
+                    <span class="tech-card-label">Lap Time</span>
+                    <span class="tech-card-value tech-card-value--text"><span data-live="laptime">1:42.8</span></span>
+                  </div>
+                </div>
+              </figure>
+
+              <!-- Stage 4: Electric Torque Distribution Graph -->
+              <figure class="tech-frame" data-stage="4">
+                <img class="tech-img" src="https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=1400&q=80" alt="Hybrid power flow diagram" loading="lazy" />
+                <div class="tech-card tech-card--power">
+                  <div class="tech-card-head">
+                    <span class="tech-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+                    <span class="tech-card-title">Hybrid Torque Matrix</span>
+                  </div>
+                  <div class="tech-card-power-graph">
+                    <div class="tech-power-col">
+                      <span class="tech-power-fill" data-live="front" style="height: 35%;"></span>
+                      <em>Front e-Axle</em>
+                    </div>
+                    <div class="tech-power-col">
+                      <span class="tech-power-fill" data-live="rear" style="height: 65%;"></span>
+                      <em>Rear V8</em>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </div>
+
+            <div class="tech-image-sheen" aria-hidden="true"></div>
+            <div class="tech-image-reflection" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       11. LAMBORGHINI LEGACY TIMELINE SECTION
+       ========================================================================== -->
+  <section class="legacy" id="legacy-timeline" aria-label="Lamborghini Legacy Timeline">
+    <div class="legacy__bg">
+      <canvas id="legacy-particles" class="legacy__particles" aria-hidden="true"></canvas>
+      <div class="legacy__noise" aria-hidden="true"></div>
+      <div class="legacy__glow" id="legacy-cursor-glow" aria-hidden="true"></div>
+    </div>
+
+    <header class="legacy__intro">
+      <span class="legacy__eyebrow">Sixty Years of Audacity</span>
+      <h2 class="legacy__title">
+        <span class="legacy__title-line">Born from a</span>
+        <span class="legacy__title-line legacy__title-line--accent">Grudge</span>
+      </h2>
+      <p class="legacy__subtitle">In 1963 Ferruccio Lamborghini was told a tractor builder could never make sports cars. Six decades later, that insult still powers every engine we build.</p>
+      <div class="legacy__scroll-cue" aria-hidden="true">
+        <span class="legacy__scroll-cue-line"></span>
+        <span>Scroll to walk through time</span>
+      </div>
+    </header>
+
+    <div class="legacy__stage" id="legacy-stage">
+      <div class="legacy__mega-year" id="legacy-mega-year" aria-hidden="true">1963</div>
+
+      <nav class="legacy__rail" aria-label="Timeline navigation">
+        <div class="legacy__rail-track">
+          <div class="legacy__rail-fill" id="legacy-rail-fill"></div>
+        </div>
+        <ol class="legacy__rail-marks">
+          <li class="legacy__rail-mark is-active"><button type="button" data-year-target="1963">1963</button></li>
+          <li class="legacy__rail-mark"><button type="button" data-year-target="1966">1966</button></li>
+          <li class="legacy__rail-mark"><button type="button" data-year-target="1974">1974</button></li>
+          <li class="legacy__rail-mark"><button type="button" data-year-target="1998">1998</button></li>
+          <li class="legacy__rail-mark"><button type="button" data-year-target="2001">2001</button></li>
+          <li class="legacy__rail-mark"><button type="button" data-year-target="2011">2011</button></li>
+          <li class="legacy__rail-mark"><button type="button" data-year-target="2018">2018</button></li>
+          <li class="legacy__rail-mark"><button type="button" data-year-target="Today">Today</button></li>
+        </ol>
+      </nav>
+
+      <div class="legacy__track" id="legacy-track">
+        <!-- MILESTONE 01: 1963 -->
+        <article class="legacy__panel" data-year="1963" data-label="The Founding" aria-label="1963 The Founding">
+          <div class="legacy__panel-copy">
+            <span class="legacy__panel-label">Milestone 01 · Sant'Agata Bolognese</span>
+            <h3 class="legacy__panel-year">1963</h3>
+            <h4 class="legacy__panel-heading">The Insult That Started Everything</h4>
+            <p class="legacy__panel-story">Ferruccio Lamborghini complained to Enzo Ferrari about a faulty clutch in his 250 GT. Ferrari replied: "The clutch is fine. You just know how to drive tractors, not sports cars." Ferruccio went home, bought land in Sant'Agata, and built a factory to make Ferrari look back.</p>
+          </div>
+          <div class="legacy__panel-media">
+            <div class="legacy__image legacy__image--01" role="img" aria-label="Ferruccio Lamborghini standing outside the Sant'Agata factory in 1963"></div>
+            <div class="legacy__image-mask"></div>
+          </div>
+          <div class="legacy__cards">
+            <div class="legacy__card legacy__card--1">
+              <span class="legacy__card-label">First Model</span>
+              <span class="legacy__card-value">350 GT (1964)</span>
+            </div>
+            <div class="legacy__card legacy__card--2">
+              <span class="legacy__card-label">Engine</span>
+              <span class="legacy__card-value">3.5L V12 by Giotto Bizzarrini</span>
+            </div>
+            <div class="legacy__card legacy__card--3">
+              <span class="legacy__card-label">Factory</span>
+              <span class="legacy__card-value">Sant'Agata Bolognese</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MILESTONE 02: 1966 -->
+        <article class="legacy__panel" data-year="1966" data-label="The Miura" aria-label="1966 The Miura">
+          <div class="legacy__panel-copy">
+            <span class="legacy__panel-label">Milestone 02 · Mid-Engine Revolution</span>
+            <h3 class="legacy__panel-year">1966</h3>
+            <h4 class="legacy__panel-heading">The Invention of the Supercar</h4>
+            <p class="legacy__panel-story">Engineers Gian Paolo Dallara and Paolo Stanzani built the P400 chassis on their own time. Transverse mid-V12, Marcello Gandini body, eyelash headlights. Parked outside the Casino in Monaco during the Grand Prix, it created a crowd so large the police had to close the street. The word 'supercar' was coined for it.</p>
+          </div>
+          <div class="legacy__panel-media">
+            <div class="legacy__image legacy__image--02" role="img" aria-label="Lamborghini Miura P400 in classic lime green finish"></div>
+            <div class="legacy__image-mask"></div>
+          </div>
+          <div class="legacy__cards">
+            <div class="legacy__card legacy__card--1">
+              <span class="legacy__card-label">Top Speed</span>
+              <span class="legacy__card-value">280 km/h (Fastest Production Car)</span>
+            </div>
+            <div class="legacy__card legacy__card--2">
+              <span class="legacy__card-label">Layout</span>
+              <span class="legacy__card-value">Transverse Mid-V12</span>
+            </div>
+            <div class="legacy__card legacy__card--3">
+              <span class="legacy__card-label">Designer</span>
+              <span class="legacy__card-value">Marcello Gandini for Bertone</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MILESTONE 03: 1974 -->
+        <article class="legacy__panel" data-year="1974" data-label="The Countach" aria-label="1974 The Countach">
+          <div class="legacy__panel-copy">
+            <span class="legacy__panel-label">Milestone 03 · The Wedge Era</span>
+            <h3 class="legacy__panel-year">1974</h3>
+            <h4 class="legacy__panel-heading">Scissor Doors and Pure Shock</h4>
+            <p class="legacy__panel-story">Piedmontese dialect: 'Countach!' — an exclamation of astonishment spoken when seeing something unbelievable. The LP400 was flat, sharp, and impossible to park without hanging out the door. It hung on every teenager's bedroom wall for twenty years.</p>
+          </div>
+          <div class="legacy__panel-media">
+            <div class="legacy__image legacy__image--03" role="img" aria-label="Lamborghini Countach LP400 wedge profile with scissor doors up"></div>
+            <div class="legacy__image-mask"></div>
+          </div>
+          <div class="legacy__cards">
+            <div class="legacy__card legacy__card--1">
+              <span class="legacy__card-label">Signature Feature</span>
+              <span class="legacy__card-value">Scissor Doors</span>
+            </div>
+            <div class="legacy__card legacy__card--2">
+              <span class="legacy__card-label">Production Run</span>
+              <span class="legacy__card-value">16 Years (1974–1990)</span>
+            </div>
+            <div class="legacy__card legacy__card--3">
+              <span class="legacy__card-label">Drag Coeff.</span>
+              <span class="legacy__card-value">0.42 (LP400 Periscopio)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MILESTONE 04: 1998 -->
+        <article class="legacy__panel" data-year="1998" data-label="Audi Era" aria-label="1998 Audi Era">
+          <div class="legacy__panel-copy">
+            <span class="legacy__panel-label">Milestone 04 · German Precision Meets Italian Fury</span>
+            <h3 class="legacy__panel-year">1998</h3>
+            <h4 class="legacy__panel-heading">The Acquisition That Saved the Brand</h4>
+            <p class="legacy__panel-story">After two decades of financial turmoil and changing owners, Audi AG acquired Automobili Lamborghini. German engineering discipline was fused with Italian passion — giving the raging bull the build quality and investment it needed to survive the 21st century.</p>
+          </div>
+          <div class="legacy__panel-media">
+            <div class="legacy__image legacy__image--04" role="img" aria-label="Lamborghini factory modern production line post-1998"></div>
+            <div class="legacy__image-mask"></div>
+          </div>
+          <div class="legacy__cards">
+            <div class="legacy__card legacy__card--1">
+              <span class="legacy__card-label">Parent Co.</span>
+              <span class="legacy__card-value">Audi AG / VW Group</span>
+            </div>
+            <div class="legacy__card legacy__card--2">
+              <span class="legacy__card-label">First Co-Dev</span>
+              <span class="legacy__card-value">Murciélago (2001)</span>
+            </div>
+            <div class="legacy__card legacy__card--3">
+              <span class="legacy__card-label">Investment</span>
+              <span class="legacy__card-value">Complete Sant'Agata Overhaul</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MILESTONE 05: 2001 -->
+        <article class="legacy__panel" data-year="2001" data-label="The Murciélago" aria-label="2001 The Murciélago">
+          <div class="legacy__panel-copy">
+            <span class="legacy__panel-label">Milestone 05 · The Bat's Return</span>
+            <h3 class="legacy__panel-year">2001</h3>
+            <h4 class="legacy__panel-heading">6.2 Liters of All-Wheel Terror</h4>
+            <p class="legacy__panel-story">Named after a fighting bull that survived 24 sword strokes in 1879, the Murciélago was Luc Donckerwolke's masterpiece. Active cooling vents that raised like bat wings above 120 km/h, manual 6-speed option, and a V12 that screamed past 7,500 RPM.</p>
+          </div>
+          <div class="legacy__panel-media">
+            <div class="legacy__image legacy__image--05" role="img" aria-label="Lamborghini Murciélago in Giallo Orion yellow"></div>
+            <div class="legacy__image-mask"></div>
+          </div>
+          <div class="legacy__cards">
+            <div class="legacy__card legacy__card--1">
+              <span class="legacy__card-label">Output</span>
+              <span class="legacy__card-value">580 CV @ 7,500 RPM</span>
+            </div>
+            <div class="legacy__card legacy__card--2">
+              <span class="legacy__card-label">Drive</span>
+              <span class="legacy__card-value">Viscous Traction AWD</span>
+            </div>
+            <div class="legacy__card legacy__card--3">
+              <span class="legacy__card-label">Active Aero</span>
+              <span class="legacy__card-value">VACS (Variable Air Intake System)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MILESTONE 06: 2011 -->
+        <article class="legacy__panel" data-year="2011" data-label="The Aventador" aria-label="2011 The Aventador">
+          <div class="legacy__panel-copy">
+            <span class="legacy__panel-label">Milestone 06 · Carbon Monocoque</span>
+            <h3 class="legacy__panel-year">2011</h3>
+            <h4 class="legacy__panel-heading">The Peak of Naturally Aspirated Power</h4>
+            <p class="legacy__panel-story">A brand-new 6.5L V12 — only the second all-new V12 design in Lamborghini's history. Carbon fiber monocoque built entirely in-house at Sant'Agata. Pushrod suspension inspired by Formula 1. 700 CV straight out of the box.</p>
+          </div>
+          <div class="legacy__panel-media">
+            <div class="legacy__image legacy__image--06" role="img" aria-label="Lamborghini Aventador LP700-4 in Arancio Argos orange"></div>
+            <div class="legacy__image-mask"></div>
+          </div>
+          <div class="legacy__cards">
+            <div class="legacy__card legacy__card--1">
+              <span class="legacy__card-label">Monocoque</span>
+              <span class="legacy__card-value">Single-piece Carbon Fiber (147.5 kg)</span>
+            </div>
+            <div class="legacy__card legacy__card--2">
+              <span class="legacy__card-label">Engine</span>
+              <span class="legacy__card-value">6.5L V12 (L539)</span>
+            </div>
+            <div class="legacy__card legacy__card--3">
+              <span class="legacy__card-label">Units Built</span>
+              <span class="legacy__card-value">11,465 (11-Year Run)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MILESTONE 07: 2018 -->
+        <article class="legacy__panel" data-year="2018" data-label="The Urus" aria-label="2018 The Urus">
+          <div class="legacy__panel-copy">
+            <span class="legacy__panel-label">Milestone 07 · The Super SUV</span>
+            <h3 class="legacy__panel-year">2018</h3>
+            <h4 class="legacy__panel-heading">Everyday Supercar. Every Surface.</h4>
+            <p class="legacy__panel-story">Purists questioned an SUV. The market answered: 10,000 units sold annually, doubling the company's size in three years. 650 CV twin-turbo V8, rear-wheel steering, active roll stabilization — an SUV that corners like a Huracán.</p>
+          </div>
+          <div class="legacy__panel-media">
+            <div class="legacy__image legacy__image--07" role="img" aria-label="Lamborghini Urus performing on sand and track"></div>
+            <div class="legacy__image-mask"></div>
+          </div>
+          <div class="legacy__cards">
+            <div class="legacy__card legacy__card--1">
+              <span class="legacy__card-label">Category</span>
+              <span class="legacy__card-value">Super SUV</span>
+            </div>
+            <div class="legacy__card legacy__card--2">
+              <span class="legacy__card-label">Power</span>
+              <span class="legacy__card-value">641 HP Twin-Turbo V8</span>
+            </div>
+            <div class="legacy__card legacy__card--3">
+              <span class="legacy__card-label">Impact</span>
+              <span class="legacy__card-value">Best-Selling Model</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MILESTONE 08: TODAY -->
+        <article class="legacy__panel legacy__panel--final" data-year="Today" data-label="The Future" aria-label="Today, The Future">
+          <div class="legacy__panel-copy">
+            <span class="legacy__panel-label">Electrification · The Next Chapter</span>
+            <h3 class="legacy__panel-year">Today</h3>
+            <h4 class="legacy__panel-heading">Revuelto and What Comes Next</h4>
+            <p class="legacy__panel-story">The Revuelto pairs a naturally aspirated V12 with three electric motors — proof that electrification can amplify drama rather than mute it. Sixty years on, the founder's grudge still drives every decision.</p>
+            <p class="legacy__panel-final-line">The Future Begins.</p>
+          </div>
+          <div class="legacy__panel-media">
+            <div class="legacy__image legacy__image--08" role="img" aria-label="Lamborghini Revuelto hybrid V12, present day"></div>
+            <div class="legacy__image-mask"></div>
+          </div>
+          <div class="legacy__cards">
+            <div class="legacy__card legacy__card--1">
+              <span class="legacy__card-label">Powertrain</span>
+              <span class="legacy__card-value">Hybrid V12 + 3 Motors</span>
+            </div>
+            <div class="legacy__card legacy__card--2">
+              <span class="legacy__card-label">Combined Output</span>
+              <span class="legacy__card-value">1,015 CV</span>
+            </div>
+            <div class="legacy__card legacy__card--3">
+              <span class="legacy__card-label">Philosophy</span>
+              <span class="legacy__card-value">Electrified, Not Diluted</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       12. GALLERY & CINEMATIC LIGHTBOX SECTION
+       ========================================================================== -->
+  <section class="gallery" id="gallery" aria-label="Lamborghini Cinematic Gallery">
+
+    <!-- Chapter intro / manifesto -->
+    <header class="gallery__intro" data-intro>
+      <p class="eyebrow" data-reveal-line><span>Chapter 04</span> &mdash; The Exhibition</p>
+      <h2 class="display" aria-label="The Art of the Machine">
+        <span class="line"><span class="line__inner">The Art</span></span>
+        <span class="line"><span class="line__inner">of the</span></span>
+        <span class="line"><span class="line__inner"><em>Machine</em></span></span>
+      </h2>
+      <p class="intro__body" data-reveal-line>
+        A curated collection of light, carbon and motion. Each frame is composed like a museum piece — enter the exhibition and let every angle become the protagonist.
+      </p>
+      <div class="scroll-hint" data-reveal-line>
+        <span class="scroll-hint__line"></span> Scroll to explore
+      </div>
+    </header>
+
+    <!-- Cinematic pinned stage -->
+    <div class="stage" id="stage">
+      <div class="stage__pin" id="stagePin">
+        <!-- Big kinetic hero that zooms & expands to full width -->
+        <figure class="stage__hero" id="stageHero" data-lightbox="0" role="button" tabindex="0" aria-label="Open Aventador Front 3/4 hero view">
+          <div class="stage__hero-mask">
+            <img
+              src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=2200&q=80"
+              alt="Lamborghini front three-quarter studio hero"
+              loading="eager"
+              decoding="async" />
+          </div>
+          <figcaption class="glass caption caption--hero">
+            <span class="caption__index">01 / 12</span>
+            <span class="caption__title">Aventador — Front 3/4</span>
+          </figcaption>
+        </figure>
+
+        <!-- Floating detail images that drift into place -->
+        <figure class="stage__float stage__float--a" data-lightbox="3" data-parallax="0.10" role="button" tabindex="0" aria-label="Open Carbon Ceramic brake detail">
+          <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=80" alt="Alloy wheel and carbon ceramic brake detail" loading="lazy" decoding="async" />
+          <figcaption class="glass caption caption--sm">Carbon Ceramic</figcaption>
+        </figure>
+
+        <figure class="stage__float stage__float--b" data-lightbox="2" data-parallax="0.18" role="button" tabindex="0" aria-label="Open Cockpit detail view">
+          <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1000&q=80" alt="Driver-focused cockpit and interior" loading="lazy" decoding="async" />
+          <figcaption class="glass caption caption--sm">The Cockpit</figcaption>
+        </figure>
+
+        <figure class="stage__float stage__float--c" data-lightbox="7" data-parallax="0.14" role="button" tabindex="0" aria-label="Open Nocturne night view">
+          <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1000&q=80" alt="Night photography, illuminated silhouette" loading="lazy" decoding="async" />
+          <figcaption class="glass caption caption--sm">Nocturne</figcaption>
+        </figure>
+
+        <!-- Cinematic typography overlay -->
+        <div class="stage__type" id="stageType">
+          <p class="stage__kicker">No. 04 — Exhibition</p>
+          <h2 class="stage__headline">Sculpted<br />by Speed</h2>
+          <p class="stage__sub">Twelve frames. One obsession with the perfect line.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slow editorial marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Automobili Lamborghini</span><span class="dot">&bull;</span>
+        <span>Museo</span><span class="dot">&bull;</span>
+        <span>Carbon &amp; Light</span><span class="dot">&bull;</span>
+        <span>Sant'Agata Bolognese</span><span class="dot">&bull;</span>
+        <span>Automobili Lamborghini</span><span class="dot">&bull;</span>
+        <span>Museo</span><span class="dot">&bull;</span>
+        <span>Carbon &amp; Light</span><span class="dot">&bull;</span>
+        <span>Sant'Agata Bolognese</span><span class="dot">&bull;</span>
+      </div>
+    </div>
+
+    <!-- Editorial asymmetric museum grid -->
+    <div class="museum" id="museum">
+      <div class="museum__grid" id="museumGrid" data-testid="museum-grid">
+        <!-- Dynamic items injected by JS from IMAGES dataset -->
+      </div>
+    </div>
+
+    <!-- Closing line -->
+    <footer class="gallery__outro" data-reveal-line>
+      <p class="eyebrow"><span>End of Chapter 04</span></p>
+      <h2 class="outro__title">Every angle, <em>a masterpiece.</em></h2>
+    </footer>
+  </section>
+
+  <!-- ==========================================================================
+       14. AWARDS, HERITAGE & OWNERSHIP EXPERIENCE
+       ========================================================================== -->
+  <section id="heritage-ownership" class="heritage" aria-label="Awards, Heritage and Ownership Experience" data-section="heritage">
+
+    <!-- Ambient particles canvas -->
+    <canvas id="heritage-particles" class="heritage__canvas" aria-hidden="true"></canvas>
+
+    <!-- Background architectural elements -->
+    <div class="heritage__bg" aria-hidden="true">
+      <span class="heritage__bg-orb heritage__bg-orb--a"></span>
+      <span class="heritage__bg-orb heritage__bg-orb--b"></span>
+      <div class="heritage__grid-lines" aria-hidden="true"></div>
+    </div>
+
+    <!-- Oversized watermark -->
+    <div class="heritage__watermark" aria-hidden="true">LEGACY</div>
+
+    <!-- ── CHAPTER INTRO MANIFESTO ── -->
+    <div class="heritage__intro" data-intro>
+      <p class="heritage__chapter-label eyebrow" data-reveal-line>
+        <span>Chapter 05</span> <span aria-hidden="true">·</span> <span>The Privilege of Ownership</span>
+      </p>
+      <h2 class="heritage__intro-headline" data-reveal-line>
+        More Than A Car.<br><em>A Legacy.</em>
+      </h2>
+      <p class="heritage__intro-sub" data-reveal-line>
+        Sixty years of invention, uncompromised. Every Lamborghini is a commission signed by the same relentless passion that transformed a tractor factory into the world's most celebrated supercar workshop.
+      </p>
+    </div>
+
+    <!-- ── PINNED STORYTELLING PIN WRAPPER ── -->
+    <div class="heritage__pin" id="heritagePin">
+
+      <!-- Main two-column grid -->
+      <div class="heritage__layout">
+
+        <!-- ── LEFT COLUMN: Editorial copy + stats + CTA ── -->
+        <div class="heritage__left">
+          <p class="heritage__eyebrow eyebrow">Heritage</p>
+
+          <h2 class="heritage__headline">
+            <span class="heritage__headline-line" data-hline>More Than</span>
+            <span class="heritage__headline-line" data-hline>A Car.</span>
+            <span class="heritage__headline-script" data-hline><em>A Legacy.</em></span>
+          </h2>
+
+          <p class="heritage__copy">
+            To own a Lamborghini is to inherit a chapter of automotive history. From the volcanic fields of Sant'Agata Bolognese, every vehicle carries the weight of six decades — every weld, every stitch, every curve considered to the point of obsession.
+          </p>
+
+          <!-- Animated counters row -->
+          <dl class="heritage__stats" aria-label="Heritage statistics">
+            <div class="heritage__stat">
+              <dt class="heritage__stat-label">Years of Heritage</dt>
+              <dd class="heritage__stat-value">
+                <span class="heritage__count" data-count="61" data-decimals="0">0</span>
+                <span class="heritage__stat-unit">+</span>
+              </dd>
+            </div>
+            <div class="heritage__stat">
+              <dt class="heritage__stat-label">Countries Served</dt>
+              <dd class="heritage__stat-value">
+                <span class="heritage__count" data-count="50" data-decimals="0">0</span>
+                <span class="heritage__stat-unit"></span>
+              </dd>
+            </div>
+            <div class="heritage__stat">
+              <dt class="heritage__stat-label">Iconic Models</dt>
+              <dd class="heritage__stat-value">
+                <span class="heritage__count" data-count="28" data-decimals="0">0</span>
+                <span class="heritage__stat-unit"></span>
+              </dd>
+            </div>
+            <div class="heritage__stat">
+              <dt class="heritage__stat-label">Racing Milestones</dt>
+              <dd class="heritage__stat-value">
+                <span class="heritage__count" data-count="143" data-decimals="0">0</span>
+                <span class="heritage__stat-unit"></span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- CTA -->
+          <a class="heritage__cta" href="#" aria-label="Discover ownership privileges" data-magnetic="0.25">
+            <span class="heritage__cta-label">Discover Ownership</span>
+            <span class="heritage__cta-icon" aria-hidden="true">&#8599;</span>
+            <span class="heritage__cta-ripple" aria-hidden="true"></span>
+          </a>
+
+          <!-- Progress indicator -->
+          <div class="heritage__progress" aria-label="Heritage story progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="heritage__progress-fill" id="heritageProgressFill"></div>
+            <ul class="heritage__progress-labels" aria-label="Heritage stages">
+              <li>Factory</li>
+              <li>Craft</li>
+              <li>Community</li>
+              <li>Legacy</li>
+              <li>Future</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ── RIGHT COLUMN: Image stage + ownership cards ── -->
+        <div class="heritage__right" data-tilt>
+
+          <!-- Image stage with 5 crossfade frames -->
+          <div class="heritage__image-stage" id="heritageImageStage">
+
+            <!-- Frame 1: Factory / Sant'Agata -->
+            <figure class="heritage__frame is-active" data-frame="0">
+              <img
+                class="heritage__img"
+                src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1600&q=85"
+                alt="Lamborghini factory at Sant'Agata Bolognese — handcrafted excellence"
+                loading="eager"
+                decoding="async"
+              />
+              <div class="heritage__frame-overlay"></div>
+            </figure>
+
+            <!-- Frame 2: Handcrafted Interior Stitching -->
+            <figure class="heritage__frame" data-frame="1">
+              <img
+                class="heritage__img"
+                src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1600&q=85"
+                alt="Handcrafted Lamborghini interior — artisan stitching and precision"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="heritage__frame-overlay"></div>
+            </figure>
+
+            <!-- Frame 3: Carbon Fibre Craftsmanship -->
+            <figure class="heritage__frame" data-frame="2">
+              <img
+                class="heritage__img"
+                src="https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=1600&q=85"
+                alt="Carbon fibre weave — Lamborghini material obsession"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="heritage__frame-overlay"></div>
+            </figure>
+
+            <!-- Frame 4: Design Studio -->
+            <figure class="heritage__frame" data-frame="3">
+              <img
+                class="heritage__img"
+                src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1600&q=85"
+                alt="Lamborghini design studio — where sculpture meets engineering"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="heritage__frame-overlay"></div>
+            </figure>
+
+            <!-- Frame 5: Heritage Badge / Limited Edition -->
+            <figure class="heritage__frame" data-frame="4">
+              <img
+                class="heritage__img"
+                src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1600&q=85"
+                alt="Lamborghini heritage badge — sixty years of raging bull iconography"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="heritage__frame-overlay"></div>
+            </figure>
+
+            <!-- Floating ownership cards (6 total) -->
+            <div class="heritage__cards" aria-label="Ownership privileges">
+
+              <article class="heritage__card glass" data-hcard="0">
+                <div class="heritage__card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" width="28" height="28">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+                    <path d="M12 20h16M20 12v16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h3 class="heritage__card-title">Handcrafted in Sant'Agata</h3>
+                <p class="heritage__card-body">Every vehicle assembled by human hands in the same factory where Ferruccio's vision first took shape.</p>
+              </article>
+
+              <article class="heritage__card glass" data-hcard="1">
+                <div class="heritage__card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" width="28" height="28">
+                    <path d="M20 4L36 12V22C36 30 28 36 20 38C12 36 4 30 4 22V12Z" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M14 20l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <h3 class="heritage__card-title">Limited Production</h3>
+                <p class="heritage__card-body">Each model produced in numbers deliberately limited — scarcity as a statement of respect for the craft.</p>
+              </article>
+
+              <article class="heritage__card glass" data-hcard="2">
+                <div class="heritage__card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" width="28" height="28">
+                    <circle cx="20" cy="14" r="6" stroke="currentColor" stroke-width="1.2"/>
+                    <circle cx="8" cy="28" r="4" stroke="currentColor" stroke-width="1.2"/>
+                    <circle cx="32" cy="28" r="4" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M14 20C10 22 8 25 8 28M26 20C30 22 32 25 32 28" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h3 class="heritage__card-title">Global Owners Community</h3>
+                <p class="heritage__card-body">An invitation to a family of connoisseurs across 50 countries who share the same unreasonable standard.</p>
+              </article>
+
+              <article class="heritage__card glass" data-hcard="3">
+                <div class="heritage__card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" width="28" height="28">
+                    <path d="M20 6 L30 12 L30 22 Q30 32 20 36 Q10 32 10 22 L10 12 Z" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M15 21 L20 16 L25 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <h3 class="heritage__card-title">Motorsport Heritage</h3>
+                <p class="heritage__card-body">Roots in racing that predate the road cars — a competition pedigree encoded into every component.</p>
+              </article>
+
+              <article class="heritage__card glass" data-hcard="4">
+                <div class="heritage__card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" width="28" height="28">
+                    <rect x="6" y="10" width="28" height="20" rx="3" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M14 18h12M14 23h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h3 class="heritage__card-title">Ad Personam Program</h3>
+                <p class="heritage__card-body">An atelier-grade personalisation service where the vocabulary of the vehicle is entirely your own.</p>
+              </article>
+
+              <article class="heritage__card glass" data-hcard="5">
+                <div class="heritage__card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" width="28" height="28">
+                    <path d="M20 6 L34 14 V24 C34 32 27 37 20 38 C13 37 6 32 6 24 V14 Z" stroke="currentColor" stroke-width="1.2"/>
+                    <circle cx="20" cy="22" r="5" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M20 8v4M20 30v4M8 22H4M36 22h-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h3 class="heritage__card-title">Continuous Innovation</h3>
+                <p class="heritage__card-body">Hybrid architecture, aerodynamic computation and material science that did not exist a decade ago — deployed today.</p>
+              </article>
+
+            </div><!-- /.heritage__cards -->
+
+          </div><!-- /.heritage__image-stage -->
+        </div><!-- /.heritage__right -->
+      </div><!-- /.heritage__layout -->
+    </div><!-- /.heritage__pin -->
+
+    <!-- ── ACHIEVEMENTS STRIP ── -->
+    <div class="heritage__achievements" aria-label="Historic achievements">
+      <ul class="heritage__ach-list">
+        <li class="heritage__ach-item" data-hach>
+          <span class="heritage__ach-year">1963</span>
+          <span class="heritage__ach-dot" aria-hidden="true"></span>
+          <p class="heritage__ach-text">Ferruccio Lamborghini establishes Automobili Lamborghini in Sant'Agata Bolognese, challenging Ferrari directly.</p>
+        </li>
+        <li class="heritage__ach-item" data-hach>
+          <span class="heritage__ach-year">1966</span>
+          <span class="heritage__ach-dot" aria-hidden="true"></span>
+          <p class="heritage__ach-text">The Miura redefines what a sports car can be — mid-engine layout, rock-star proportions, 280 km/h capability.</p>
+        </li>
+        <li class="heritage__ach-item" data-hach>
+          <span class="heritage__ach-year">1974</span>
+          <span class="heritage__ach-dot" aria-hidden="true"></span>
+          <p class="heritage__ach-text">The Countach introduces the scissor door — an act of theatre that the world has not forgotten since.</p>
+        </li>
+        <li class="heritage__ach-item" data-hach>
+          <span class="heritage__ach-year">2011</span>
+          <span class="heritage__ach-dot" aria-hidden="true"></span>
+          <p class="heritage__ach-text">The Aventador's carbon fibre monocoque sets a benchmark for structural weight engineering in the supercar segment.</p>
+        </li>
+        <li class="heritage__ach-item" data-hach>
+          <span class="heritage__ach-year">2023</span>
+          <span class="heritage__ach-dot" aria-hidden="true"></span>
+          <p class="heritage__ach-text">Revuelto launches the hybrid V12 era — 1,015 CV, three electric motors, and the same refusal to be reasonable.</p>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ── OWNERSHIP MARQUEE ── -->
+    <div class="heritage__marquee" aria-hidden="true">
+      <div class="heritage__marquee-track">
+        <span>Handcrafted</span><span class="dot">&bull;</span>
+        <span>Sant'Agata Bolognese</span><span class="dot">&bull;</span>
+        <span>Ad Personam</span><span class="dot">&bull;</span>
+        <span>Limited Production</span><span class="dot">&bull;</span>
+        <span>Since 1963</span><span class="dot">&bull;</span>
+        <span>Raging Bull</span><span class="dot">&bull;</span>
+        <span>Handcrafted</span><span class="dot">&bull;</span>
+        <span>Sant'Agata Bolognese</span><span class="dot">&bull;</span>
+        <span>Ad Personam</span><span class="dot">&bull;</span>
+        <span>Limited Production</span><span class="dot">&bull;</span>
+        <span>Since 1963</span><span class="dot">&bull;</span>
+        <span>Raging Bull</span><span class="dot">&bull;</span>
+      </div>
+    </div>
+
+    <!-- ── CLOSING OUTRO ── -->
+    <footer class="heritage__outro">
+      <p class="eyebrow" data-reveal-line><span>End of Chapter 05</span></p>
+      <h2 class="heritage__outro-title" data-reveal-line>
+        Ownership is the beginning, <em>not the end.</em>
+      </h2>
+    </footer>
+
+  </section><!-- /#heritage-ownership -->
+
+  <!-- ==========================================================================
+       15. FINAL CINEMATIC CTA — THE CLOSING STATEMENT
+       ========================================================================== -->
+  <section id="final-cta" class="fcta" aria-label="Configure your Lamborghini — Final call to action">
+
+    <!-- Full-bleed cinematic background image -->
+    <div class="fcta__bg" aria-hidden="true">
+      <img
+        class="fcta__bg-img"
+        src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=2400&q=90"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="fcta__bg-overlay"></div>
+      <div class="fcta__bg-vignette"></div>
+    </div>
+
+    <!-- Three.js particle canvas -->
+    <canvas id="fcta-particles" class="fcta__canvas" aria-hidden="true"></canvas>
+
+    <!-- Animated light beam -->
+    <div class="fcta__beam" aria-hidden="true">
+      <span class="fcta__beam-ray fcta__beam-ray--a"></span>
+      <span class="fcta__beam-ray fcta__beam-ray--b"></span>
+      <span class="fcta__beam-ray fcta__beam-ray--c"></span>
+    </div>
+
+    <!-- Core content -->
+    <div class="fcta__inner">
+
+      <!-- Eyebrow label -->
+      <p class="fcta__eyebrow eyebrow" id="fcta-eyebrow">
+        <span class="fcta__eyebrow-line" aria-hidden="true"></span>
+        <span>Since 1963</span>
+        <span class="fcta__eyebrow-dot" aria-hidden="true">&bull;</span>
+        <span>Sant'Agata Bolognese</span>
+        <span class="fcta__eyebrow-line" aria-hidden="true"></span>
+      </p>
+
+      <!-- Manifesto headline — split into animated lines -->
+      <h2 class="fcta__headline" id="fcta-headline" aria-label="Feel the road disappear">
+        <span class="fcta__hl-line" data-fcta-line="0">
+          <span class="fcta__hl-mask">Feel the</span>
+        </span>
+        <span class="fcta__hl-line" data-fcta-line="1">
+          <span class="fcta__hl-mask fcta__hl-accent">road</span>
+        </span>
+        <span class="fcta__hl-line" data-fcta-line="2">
+          <span class="fcta__hl-mask">disappear.</span>
+        </span>
+      </h2>
+
+      <!-- Tagline copy -->
+      <p class="fcta__copy" id="fcta-copy">
+        One commission. One workshop. One car built exactly as you imagined it — down to the last thread, the last stitch, the last dial position.
+      </p>
+
+      <!-- Dual CTA buttons -->
+      <div class="fcta__actions" id="fcta-actions" role="group" aria-label="Call to action buttons">
+
+        <a class="fcta__btn fcta__btn--primary" href="#" aria-label="Configure your Lamborghini" data-magnetic="0.3">
+          <span class="fcta__btn-label">Configure Yours</span>
+          <span class="fcta__btn-icon" aria-hidden="true">&#8599;</span>
+          <span class="fcta__btn-ripple" aria-hidden="true"></span>
+          <span class="fcta__btn-shine" aria-hidden="true"></span>
+        </a>
+
+        <a class="fcta__btn fcta__btn--ghost" href="#heritage-ownership" aria-label="Discover Lamborghini ownership" data-magnetic="0.3">
+          <span class="fcta__btn-label">Discover Ownership</span>
+          <span class="fcta__btn-icon" aria-hidden="true">&#8594;</span>
+          <span class="fcta__btn-ripple" aria-hidden="true"></span>
+        </a>
+
+      </div>
+
+      <!-- Animated stats strip -->
+      <dl class="fcta__stats" id="fcta-stats" aria-label="Lamborghini at a glance">
+        <div class="fcta__stat">
+          <dd class="fcta__stat-value">
+            <span class="fcta__stat-count" data-fcta-count="819" data-decimals="0">0</span>
+            <span class="fcta__stat-unit">CV</span>
+          </dd>
+          <dt class="fcta__stat-label">Peak Power</dt>
+        </div>
+        <div class="fcta__stat-div" aria-hidden="true"></div>
+        <div class="fcta__stat">
+          <dd class="fcta__stat-value">
+            <span class="fcta__stat-count" data-fcta-count="2.5" data-decimals="1">0.0</span>
+            <span class="fcta__stat-unit">S</span>
+          </dd>
+          <dt class="fcta__stat-label">0–100 km/h</dt>
+        </div>
+        <div class="fcta__stat-div" aria-hidden="true"></div>
+        <div class="fcta__stat">
+          <dd class="fcta__stat-value">
+            <span class="fcta__stat-count" data-fcta-count="350" data-decimals="0">0</span>
+            <span class="fcta__stat-unit">KM/H</span>
+          </dd>
+          <dt class="fcta__stat-label">Top Speed</dt>
+        </div>
+        <div class="fcta__stat-div" aria-hidden="true"></div>
+        <div class="fcta__stat">
+          <dd class="fcta__stat-value">
+            <span class="fcta__stat-count" data-fcta-count="61" data-decimals="0">0</span>
+            <span class="fcta__stat-unit">YRS</span>
+          </dd>
+          <dt class="fcta__stat-label">Heritage</dt>
+        </div>
+      </dl>
+
+    </div><!-- /.fcta__inner -->
+
+    <!-- Scroll-to-top anchor pill -->
+    <a class="fcta__scroll-top glass" href="#hero" aria-label="Return to top of page" id="fctaScrollTop">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 15l-6-6-6 6"/>
+      </svg>
+      <span>Back to Top</span>
+    </a>
+
+  </section><!-- /#final-cta -->
+
+  <!-- ==========================================================================
+       16. FINALE — CINEMATIC GRAND FINALE & LUXURY FOOTER
+       ========================================================================== -->
+  <main id="finale" class="finale" aria-label="Closing cinematic sequence and site footer">
+
+    <!-- Sticky stage: everything here holds still while scroll scrubs progress -->
+    <div class="finale__stage">
+
+      <!-- Frame-sequence canvas (2D context, HiDPI, cover-fit) -->
+      <canvas id="filmCanvas" class="finale__film" aria-hidden="true"></canvas>
+
+      <!-- Three.js atmosphere canvas: dust, light rays, glow, vignette -->
+      <canvas id="atmoCanvas" class="finale__atmo" aria-hidden="true"></canvas>
+
+      <!-- Dark contact-shadow gradient that deepens as the car settles -->
+      <div class="finale__dim" aria-hidden="true"></div>
+
+      <!-- Loader shown until frames are preloaded -->
+      <div class="finale__loader" id="finaleLoader" aria-hidden="true">
+        <span class="finale__loader-mark">L</span>
+        <div class="finale__loader-track"><div class="finale__loader-fill" id="finaleLoaderFill"></div></div>
+      </div>
+
+      <!-- Wordmark + closing line, choreographed by scroll -->
+      <div class="finale__reveal">
+        <p class="finale__eyebrow" data-reveal="eyebrow">Fine Per Ora — Milano Torino 1963</p>
+        <h2 class="finale__wordmark" data-reveal="wordmark" aria-label="Lamborghini">
+          <span>L</span><span>a</span><span>m</span><span>b</span><span>o</span><span>r</span><span>g</span><span>h</span><span>i</span><span>n</span><span>i</span>
+        </h2>
+        <p class="finale__headline" data-reveal="headline">
+          <span class="line"><span class="word">The</span> <span class="word">end</span></span>
+          <span class="line"><span class="word">is</span> <span class="word">only</span></span>
+          <span class="line"><span class="word">the</span> <span class="word">beginning</span></span>
+        </p>
+      </div>
+
+      <!-- Glass footer, rises in for the final beat of the scroll -->
+      <footer class="finale__footer" data-reveal="footer" role="contentinfo" aria-label="Lamborghini site footer">
+        <div class="finale__glass">
+
+          <div class="footer__top">
+            <div class="footer__brand" data-reveal="brand">
+              <span class="footer__brand-name">Lamborghini</span>
+              <span class="footer__brand-tag">Sant'Agata Bolognese, Italy</span>
+            </div>
+
+            <nav class="footer__nav" aria-label="Footer navigation">
+              <ul data-reveal="nav">
+                <li><a href="#showroom"><span>Models</span></a></li>
+                <li><a href="#performance-engineering"><span>Performance</span></a></li>
+                <li><a href="#technology-innovation"><span>Technology</span></a></li>
+                <li><a href="#gallery"><span>Gallery</span></a></li>
+                <li><a href="#driving-experience"><span>Experience</span></a></li>
+                <li><a href="#heritage-ownership"><span>Heritage</span></a></li>
+                <li><a href="#legacy-timeline"><span>Legacy</span></a></li>
+              </ul>
+            </nav>
+
+            <div class="footer__utility" data-reveal="utility">
+              <a class="finale-magnetic" href="#">Dealer Locator</a>
+              <a class="finale-magnetic" href="#">Privacy</a>
+              <a class="finale-magnetic" href="#">Terms</a>
+            </div>
+          </div>
+
+          <div class="footer__mid">
+            <ul class="footer__social" data-reveal="social">
+              <li><a class="social-icon finale-magnetic" href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+              </a></li>
+              <li><a class="social-icon finale-magnetic" href="#" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+              </a></li>
+              <li><a class="social-icon finale-magnetic" href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24"><path d="M14 21v-7h2.5l.5-3H14V9.2c0-.9.3-1.6 1.7-1.6H17V5.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V11H8v3h2.6v7z"/></svg>
+              </a></li>
+              <li><a class="social-icon finale-magnetic" href="#" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="7.5" y1="10" x2="7.5" y2="17"/><circle cx="7.5" cy="6.8" r="0.2"/><path d="M11 17v-4.2c0-1.6 1-2.8 2.6-2.8 1.5 0 2.4 1 2.4 2.9V17"/></svg>
+              </a></li>
+            </ul>
+
+            <form class="footer__newsletter" data-reveal="newsletter" id="finaleNewsletterForm">
+              <div class="field">
+                <input type="email" id="finaleEmail" required placeholder=" " autocomplete="email" />
+                <label for="finaleEmail">Join the newsletter</label>
+                <span class="field__line"></span>
+              </div>
+              <button class="btn-glass finale-magnetic" type="submit">
+                <span>Subscribe</span>
+                <i class="ripple"></i>
+              </button>
+            </form>
+          </div>
+
+          <div class="footer__bottom" data-reveal="copyright">
+            <p>&copy; <span id="finaleYear">2026</span> Automobili Lamborghini S.p.A. — All rights reserved.</p>
+            <p class="footer__signature">The end is only the beginning.</p>
+          </div>
+
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- Scroll spacer that defines the 650vh pin duration -->
+    <div class="finale__spacer" aria-hidden="true"></div>
+  </main><!-- /#finale -->
+
+  <!-- ==========================================================================
+       13. CINEMATIC FULLSCREEN LIGHTBOX MODAL
+       ========================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true" data-testid="lightbox">
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+
+    <button class="lightbox__close glass" id="lightboxClose" aria-label="Close viewer" data-testid="lightbox-close">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+    </button>
+
+    <button class="lightbox__nav lightbox__nav--prev glass" id="lightboxPrev" aria-label="Previous image" data-testid="lightbox-prev">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--next glass" id="lightboxNext" aria-label="Next image" data-testid="lightbox-next">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <figure class="lightbox__stage">
+      <div class="lightbox__imgwrap" id="lightboxImgWrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <figcaption class="lightbox__meta glass" id="lightboxMeta">
+        <span class="lightbox__counter" id="lightboxCounter">01 / 12</span>
+        <h3 class="lightbox__title" id="lightboxTitle"></h3>
+        <p class="lightbox__desc" id="lightboxDesc"></p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Sentinel for page continuation -->
+  <div class="after-hero"></div>
+</body>
+</html>
